@@ -26,8 +26,6 @@ services:
       timeout: 5s
       retries: 3
       start_period: 10s
-    networks:
-      - proxy
 
   # Qdrant (Vector storage)
   qdrant:
@@ -44,10 +42,3 @@ services:
       - "6333:6333"
     volumes:
       - ./volumes/qdrant:/qdrant/storage
-    networks:
-      - proxy
-
-# Proxy network exposed by traefik in the host
-networks:
-  proxy:
-    external: true
