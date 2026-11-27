@@ -18,8 +18,8 @@ services:
       LLM_MAX_TOKENS: ${LLM_MAX_TOKENS:-800}
       QDRANT_URL: ${QDRANT_URL}
       QDRANT_API_KEY: ${QDRANT_API_KEY:-}
-    ports: # Exposed to be accessed outside de proxy
-      - "8001:8000"
+    ports: 
+      - "192.168.8.44:9002:8000"
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"]
       interval: 30s
@@ -38,7 +38,7 @@ services:
       - "6333"
       - "6334"
       - "6335"
-    ports: # Exposed to be accessed outside de proxy
-      - "6333:6333"
+    ports:
+      - "192.168.8.44:9003:6333"
     volumes:
       - ./volumes/qdrant:/qdrant/storage
