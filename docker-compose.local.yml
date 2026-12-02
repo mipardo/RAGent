@@ -19,7 +19,7 @@ services:
       QDRANT_URL: ${QDRANT_URL}
       QDRANT_API_KEY: ${QDRANT_API_KEY:-}
     ports:
-      - "8000:8000"
+      - "0.0.0.0:8000:8000"
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"]
       interval: 30s
@@ -41,7 +41,7 @@ services:
     volumes:
       - ./volumes/qdrant:/qdrant/storage
     ports:
-      - "6333:6333"
+      - "0.0.0.0:6333:6333"
 
   # Open-WebUI: GUI service to chat with LLMs
   open-webui:
@@ -56,4 +56,4 @@ services:
     entrypoint: >
       /app/backend/start.sh
     ports: 
-      - "8080:8080"
+      - "0.0.0.0:8080:8080"
